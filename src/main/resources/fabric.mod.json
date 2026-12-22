@@ -3,7 +3,7 @@
 	"id": "travellers-titles",
 	"version": "${version}",
 	"name": "Traveller's Titles",
-	"description": "Lightweight Fabric mod adding informative RPG-style popups when entering biomes.\n\n",
+	"description": "Lightweight Fabric mod adding informative RPG-style popups when entering biomes.",
 	"authors": [
 		"Jxssicq"
 	],

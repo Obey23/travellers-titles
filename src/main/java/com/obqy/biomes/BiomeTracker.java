@@ -18,32 +18,40 @@ public class BiomeTracker {
     private static ResourceKey<Biome> pendingBiome = null;
     private static long pendingSince = 0L;
     private static long lastNotificationTime = 0L;
+    private static long undergroundSince = 0L;
     private static final BiomeConfig config = BiomeConfig.INSTANCE;
 
     public static void register() {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (!config.enableMod) return;
             if (client.player == null || client.level == null) {
                 lastBiome = null;
                 pendingBiome = null;
                 pendingSince = 0L;
+                undergroundSince = 0L;
                 return;
             }
 
             var level = client.player.level();
             var pos = client.player.blockPosition();
 
+            if (!level.noCollision(client.player)) return;
+
             var biome = level.getBiome(pos);
             var biomeKey = biome.unwrapKey().orElse(null);
             if (biomeKey == null) return;
 
+            long now = System.currentTimeMillis();
+
             if (!shouldTrackBiome(client, biome)) {
-                lastBiome = null;
+                if (undergroundSince == 0L) undergroundSince = now;
+                if (now - undergroundSince >= 5000) lastBiome = null;
                 pendingBiome = null;
                 pendingSince = 0L;
                 return;
             }
 
-            long now = System.currentTimeMillis();
+            undergroundSince = 0L;
 
             long confirmationDelay = Math.max(0, config.biomeConfirmationDelayMs);
             long cooldown = Math.max(0, config.biomeNotificationCooldownMs);

@@ -21,6 +21,7 @@ public final class BiomeConfig {
     private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("travellers-titles.json");
     public static BiomeConfig INSTANCE = new BiomeConfig();
 
+    public boolean enableMod = true;
     // Notification Settings
     public boolean showAsToast = false;
     public NotificationPosition toastPosition = NotificationPosition.TOP_MIDDLE;

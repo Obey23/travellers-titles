@@ -3,13 +3,12 @@
 	"id": "travellers-titles",
 	"version": "${version}",
 	"name": "Traveller's Titles",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "Lightweight Fabric mod adding informative RPG-style popups when entering biomes.\n\n",
 	"authors": [
 		"Jxssicq"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/Obey23/travellers-titles"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/travellers-titles/icon.png",

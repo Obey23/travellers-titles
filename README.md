@@ -1,7 +1,8 @@
 ![Traveller's Titles](./banner.png)\
-[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.3-blue.svg)](https://minecraft.net/)
+[![Minecraft Version](https://img.shields.io/badge/Minecraft-26.4-blue.svg)](https://minecraft.net/)
 [![Mod Loader](https://img.shields.io/badge/Loader-Fabric-orange.svg)](https://fabricmc.net/)
 ![GitHub License](https://img.shields.io/github/license/Obey23/travellers-titles)
+![Modrinth Downloads](https://img.shields.io/modrinth/dt/N8yeKMeo)
 
 **Travellers Titles** is a lightweight, immersive client-side Minecraft Fabric mod that brings an RPG-style adventure feel to your exploration. Every time you step into a new biome, a cinematic popup title greets you, accompanied by custom audio cues and particles.
 
@@ -47,10 +48,12 @@ You can use your own custom sound files by creating a lightweight resource pack:
 
 ## 📥 Installation
 
-1. Ensure you have the **Fabric Loader** installed for Minecraft **26.3**.
+1. Ensure you have the **Fabric Loader** installed for Minecraft **26.4**.
 2. Download the latest release of **Travellers Titles** from the [Releases page](../../releases).
 3. Drop the `.jar` file into your `mods` folder.
 4. Launch the game and start exploring!
+
+You can also find us on [Modrinth](https://modrinth.com/mod/travellers-titles)!
 
 ---
 

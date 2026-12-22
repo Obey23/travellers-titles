@@ -5,14 +5,13 @@ import com.obqy.config.enums.NotificationPosition;
 import com.obqy.biomes.structures.StructureInfo;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.TextAlignment;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -59,7 +58,7 @@ public final class BiomeNotification {
         expiresAt = System.currentTimeMillis() + DISPLAY_TIME_MS;
     }
 
-    private static void render(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+    private static void render(GuiGraphicsExtractor graphics) {
         Minecraft client = Minecraft.getInstance();
         BiomeConfig config = BiomeConfig.INSTANCE;
 
@@ -126,7 +125,7 @@ public final class BiomeNotification {
             panelX = Math.clamp(panelX, 0, Math.max(0, screenWidth - panelWidth));
             panelY = Math.clamp(panelY, 0, Math.max(0, screenHeight - panelHeight));
 
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, TOAST_SPRITE, panelX, panelY, panelWidth, panelHeight, alpha);
+            graphics.blitSprite(GuiPipeline.TEXTURED, TOAST_SPRITE, panelX, panelY, panelWidth, panelHeight, alpha);
             graphics.pose().pushMatrix();
             graphics.pose().translate(panelX, panelY);
             graphics.pose().scale(sizeMultiplier, sizeMultiplier);
@@ -182,7 +181,7 @@ public final class BiomeNotification {
             graphics.pose().scale(sizeMultiplier, sizeMultiplier);
             for (int i = 0; i < structureIcons.size(); i++) {
                 graphics.blit(
-                        RenderPipelines.GUI_TEXTURED,
+                        GuiPipeline.TEXTURED,
                         structureIcons.get(i).icon(),
                         i * (iconSize + STRUCTURE_ICON_GAP),
                         0,

@@ -1,21 +1,22 @@
 package com.obqy.biomes.sounds;
 
 import com.obqy.biomes.BiomeInfo;
+import com.obqy.config.BiomeConfig;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
-import com.obqy.config.BiomeConfig;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.biome.Biome;
 
 public final class BiomeSoundManager {
     private BiomeSoundManager() {}
 
-    private record BiomeSound(SoundEvent sound, float volume, float pitch) {}
+    private record BiomeSound(Holder<SoundEvent> sound, float volume, float pitch) {}
 
     private static BiomeSoundEntry findCustomSound(Holder<Biome> biome) {
         String biomeId = biome.unwrapKey()
@@ -47,13 +48,12 @@ public final class BiomeSoundManager {
         return wildcard;
     }
 
-
-    private static SoundEvent resolveSound(String soundId) {
+    private static Holder<SoundEvent> resolveSound(String soundId) {
         if (soundId == null || soundId.isBlank()) return null;
 
         try {
-            return net.minecraft.core.registries.BuiltInRegistries.SOUND_EVENT
-                    .getOptional(net.minecraft.resources.Identifier.parse(soundId))
+            return BuiltInRegistries.SOUND_EVENT
+                    .get(Identifier.parse(soundId))
                     .orElse(null);
         } catch (IllegalArgumentException e) {
             return null;
@@ -64,7 +64,7 @@ public final class BiomeSoundManager {
         BiomeSoundEntry customSound = findCustomSound(biome);
 
         if (customSound != null) {
-            SoundEvent sound = resolveSound(customSound.soundId);
+            Holder<SoundEvent> sound = resolveSound(customSound.soundId);
             if (sound != null) {
                 play(client, new BiomeSound(sound, customSound.volume, customSound.pitch));
                 return;
@@ -72,9 +72,21 @@ public final class BiomeSoundManager {
         }
 
         BiomeSound raritySound = switch (rarity) {
-            case COMMON -> new BiomeSound(SoundEvents.NOTE_BLOCK_HAT.value(), 0.8F, 0.75F);
-            case UNCOMMON -> new BiomeSound(SoundEvents.EXPERIENCE_ORB_PICKUP, 0.8F, 1.0F);
-            case RARE -> new BiomeSound(SoundEvents.PLAYER_LEVELUP, 0.8F, 1.0F);
+            case COMMON -> new BiomeSound(
+                    BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.NOTE_BLOCK_HAT.value()),
+                    0.8F,
+                    0.75F
+            );
+            case UNCOMMON -> new BiomeSound(
+                    BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EXPERIENCE_ORB_PICKUP),
+                    0.8F,
+                    1.0F
+            );
+            case RARE -> new BiomeSound(
+                    BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_LEVELUP),
+                    0.8F,
+                    1.0F
+            );
             case UNKNOWN -> null;
         };
 
@@ -84,6 +96,8 @@ public final class BiomeSoundManager {
     }
 
     private static void play(Minecraft client, BiomeSound sound) {
-        client.getSoundManager().play(SimpleSoundInstance.forUI(sound.sound(), sound.volume(), sound.pitch()));
+        client.getSoundManager().play(
+                SimpleSoundInstance.forUI(sound.sound(), sound.volume(), sound.pitch())
+        );
     }
 }

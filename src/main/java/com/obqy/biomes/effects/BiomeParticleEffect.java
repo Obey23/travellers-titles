@@ -6,7 +6,7 @@ import com.obqy.config.BiomeConfig;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 
 import java.io.IOException;
@@ -64,8 +64,11 @@ public final class BiomeParticleEffect {
 
     public static void register() {
         HudElementRegistry.addLast(
-                Identifier.fromNamespaceAndPath("travellers-titles", "biome_particle_effect"),
-                (graphics, _) -> render(graphics)
+                Identifier.fromNamespaceAndPath(
+                        "travellers-titles",
+                        "biome_particle_effect"
+                ),
+                graphics -> render(graphics)
         );
     }
 
@@ -368,7 +371,7 @@ public final class BiomeParticleEffect {
             graphics.pose().translate(-displayWidth / 2.0F,-displayHeight / 2.0F);
 
             graphics.blit(
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     texture.id(),
                     0,
                     0,

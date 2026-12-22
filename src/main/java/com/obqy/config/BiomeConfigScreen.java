@@ -34,6 +34,13 @@ public final class BiomeConfigScreen {
         ConfigCategory generalCategory = builder.getOrCreateCategory(Component.translatable("travellers_titles.config.category.general"));
 
         generalCategory.addEntry(
+                entries.startBooleanToggle(Component.translatable("travellers_titles.config.enable_mod"), config.enableMod)
+                        .setDefaultValue(true)
+                        .setSaveConsumer(value -> config.enableMod = value)
+                        .build()
+        );
+
+        generalCategory.addEntry(
                 entries.startBooleanToggle(Component.translatable("travellers_titles.config.show_as_toast"), config.showAsToast)
                         .setDefaultValue(false)
                         .setTooltip(Component.translatable("travellers_titles.config.show_as_toast.tooltip"))
